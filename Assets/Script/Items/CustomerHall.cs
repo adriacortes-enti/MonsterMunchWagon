@@ -50,6 +50,22 @@ public class CustomerHall : Interactable
 
     void UpdateCustomer()
     {
+        for (int i = 0; i < orders.Count; i++)
+        {
+            switch (i)
+            {
+                case 0:
+                    if (orders[i].itemID == "debug_completed") txtBox1.fontStyle = FontStyles.Strikethrough;
+                    break;
+                case 1:
+                    if (orders[i].itemID == "debug_completed") txtBox2.fontStyle = FontStyles.Strikethrough;
+                    break;
+                case 2:
+                    if (orders[i].itemID == "debug_completed") txtBox3.fontStyle = FontStyles.Strikethrough;
+                    break;
+            }
+        }
+
         bool isDone = false;
 
         for (int i = 0; i < ordersStatus.Count; i++)
@@ -78,15 +94,27 @@ public class CustomerHall : Interactable
                 switch (i)
                 {
                     case 0:
-                        if (i < orders.Count) txtBox1.text = orders[i].itemTitle;
+                        if (i < orders.Count)
+                        {
+                            txtBox1.text = orders[i].itemTitle;
+                            txtBox1.fontStyle = FontStyles.Normal;
+                        }
                         else txtBox1.text = "";
                         break;
                     case 1:
-                        if (i < orders.Count) txtBox2.text = orders[i].itemTitle;
+                        if (i < orders.Count)
+                        {
+                            txtBox2.text = orders[i].itemTitle;
+                            txtBox2.fontStyle = FontStyles.Normal;
+                        }
                         else txtBox2.text = "";
                         break;
                     case 2:
-                        if (i < orders.Count) txtBox3.text = orders[i].itemTitle;
+                        if (i < orders.Count)
+                        {
+                            txtBox3.text = orders[i].itemTitle;
+                            txtBox3.fontStyle = FontStyles.Normal;
+                        }
                         else txtBox3.text = "";
                         break;
                 }

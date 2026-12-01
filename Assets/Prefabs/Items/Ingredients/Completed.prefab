@@ -81,5 +81,5 @@ MonoBehaviour:
   cookTime: 0
   result: {fileID: 0}
   mergeResult: {fileID: 0}
-  itemTitle: Done
+  itemTitle: "\u2714\uFE0F\u2705"
   desiredStationsID: []
