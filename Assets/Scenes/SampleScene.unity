@@ -789,29 +789,13 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 7201464824929252867, guid: acc1ad0b8cb78934aa00f81be77e4f59, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1138554722}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: acc1ad0b8cb78934aa00f81be77e4f59, type: 3}
 --- !u!1 &1138554717 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 7201464824929252867, guid: acc1ad0b8cb78934aa00f81be77e4f59, type: 3}
   m_PrefabInstance: {fileID: 1138554716}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1138554722
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1138554717}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9fe77547a1cdfce46b20e3f86b5a250e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::UIPause
-  firstSelected: {fileID: 0}
 --- !u!1001 &1307544955
 PrefabInstance:
   m_ObjectHideFlags: 0
