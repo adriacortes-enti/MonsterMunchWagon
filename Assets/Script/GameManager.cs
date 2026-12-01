@@ -43,4 +43,9 @@ public class GameManager : MonoBehaviour
             input.Dispose();
         }
     }
+
+    public void Selfdestroy() 
+    {
+        Destroy( gameObject); Instance = null;
+    }
 }

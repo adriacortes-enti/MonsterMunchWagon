@@ -4,6 +4,7 @@ using UnityEngine.EventSystems;
 public class UISettings : MonoBehaviour
 {
     public GameObject firstSelected;
+    public GameObject mainMenuUI;
 
     private void OnEnable()
     {
@@ -12,7 +13,14 @@ public class UISettings : MonoBehaviour
     
     public void GoBack()
     {
-        GameManager.Instance.pauseUI.SetActive(true);
+        if (mainMenuUI)
+        {
+            mainMenuUI.SetActive(true);
+        }
+        else
+        {
+            GameManager.Instance.pauseUI.SetActive(true);
+        }
         gameObject.SetActive(false);
     }
 }

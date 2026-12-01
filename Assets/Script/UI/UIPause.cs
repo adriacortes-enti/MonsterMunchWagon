@@ -32,6 +32,9 @@ public class UIPause : MonoBehaviour
 
     public void Exit()
     {
+        Time.timeScale = 1;
+        GameManager.Instance.input.Enable();
+        GameManager.Instance.paused = false;
         SceneManager.LoadScene("MainMenu");
     }
 }
