@@ -13,6 +13,7 @@ public class Ingredient : Interactable
     public GameObject mergeResult; //para fusionar (pan + salchicha)
 
     public string itemTitle;
+    public int price;
 
     [Serialize]
     public List<string> desiredStationsID;

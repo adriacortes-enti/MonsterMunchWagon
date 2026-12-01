@@ -308,4 +308,5 @@ MonoBehaviour:
   result: {fileID: 0}
   mergeResult: {fileID: 0}
   itemTitle: Hot Dog
+  price: 25
   desiredStationsID: []

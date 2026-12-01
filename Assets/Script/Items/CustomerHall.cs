@@ -15,6 +15,7 @@ public class CustomerHall : Interactable
     public List<Ingredient> orders;
     public List<bool> ordersStatus;
     public Ingredient completed;
+    public PlayerEconomy playerEconomy;
 
     private void Start()
     {
@@ -34,15 +35,12 @@ public class CustomerHall : Interactable
         {
             if (playerHand.heldObj && playerHand.heldObj.GetComponent<Ingredient>().itemID == orders[i].itemID)
             {
-                
-                
-
-                //TODO: give money
-
+                Destroy(playerHand.heldObj);
+                playerEconomy.GetMoney(orders[i].price);
                 ordersStatus[i] = true;
+                
                 orders[i] = completed;
                 UpdateCustomer();
-                Destroy(playerHand.heldObj);
                 return;
             }
         }

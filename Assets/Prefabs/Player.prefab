@@ -150,6 +150,7 @@ GameObject:
   - component: {fileID: 923328190360048108}
   - component: {fileID: 4521360924255937856}
   - component: {fileID: 5615438126767842059}
+  - component: {fileID: 5800775468486693682}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -239,6 +240,18 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 116
   m_CollisionDetection: 2
+--- !u!114 &5800775468486693682
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3749404141595677835}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fbfabb1b462cb30479ed8ab4510aa29a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerEconomy
 --- !u!1 &5590702674770247770
 GameObject:
   m_ObjectHideFlags: 0
