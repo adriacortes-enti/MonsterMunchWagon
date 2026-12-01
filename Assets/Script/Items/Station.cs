@@ -9,10 +9,14 @@ public class Station : Interactable
 
     public GameObject food1;
     public GameObject food2;
+    [Header("FRYER")]
+    public bool useOil;
+    int oilLeft = 10;
+    public GameObject oilMesh;
 
     protected override void ExecuteInteraction(PlayerInteractions playerHand)
     {
-        if (playerHand.heldObj)
+        if (playerHand.heldObj && oilLeft > 0)
         {
             for (int i = 0; i < playerHand.heldObj.GetComponent<Ingredient>().desiredStationsID.Count; i++)
             {
@@ -42,6 +46,17 @@ public class Station : Interactable
                         food2.GetComponent<Ingredient>().stationSlot = 2;
 
                         food2.GetComponent<Ingredient>().isCooking = true;
+                    }
+
+                    if (useOil)
+                    {
+                        oilLeft--;
+                        if (oilLeft == 0)
+                        {
+                            oilMesh.SetActive(false);
+                            food1.GetComponent<Ingredient>().isCooking = false;
+                            food2.GetComponent<Ingredient>().isCooking = false;
+                        }
                     }
                     return;
                 }
@@ -83,6 +98,17 @@ public class Station : Interactable
             food2.GetComponent<Ingredient>().stationSlot = 2;
 
             food2.GetComponent<Ingredient>().isCooking = true;
+        }
+
+        if (useOil)
+        {
+            oilLeft--;
+            if (oilLeft == 0)
+            {
+                oilMesh.SetActive(false);
+                food1.GetComponent<Ingredient>().isCooking = false;
+                food2.GetComponent<Ingredient>().isCooking = false;
+            }
         }
     }
 
