@@ -6,6 +6,7 @@ public class PlayerInteractions : MonoBehaviour
     InputSystem_Actions input;
     public GameObject heldObj;
     public float throwStrength = 5f;
+    public bool triggered = false;
 
     void Start()
     {
@@ -22,14 +23,16 @@ public class PlayerInteractions : MonoBehaviour
         {
             if (hit.transform.gameObject.GetComponent<Interactable>())
             {
-                //here: make pointer in HUD grow like in hn
+                triggered = true;
 
                 if (input.Player.Attack.WasPressedThisFrame())
                 {
                     hit.transform.gameObject.GetComponent<Interactable>().Interact(this);
                 }
             }
+            else triggered = false;
         }
+        else triggered = false;
 
         if (input.Player.Throw.WasPressedThisFrame() && heldObj)
         { 
