@@ -7,13 +7,18 @@ public class UIPause : MonoBehaviour
 
     private void OnEnable()
     {
-        Debug.Log("adfdgfdgfhf");
+        Time.timeScale = 0;
+        GameManager.Instance.input.Disable();
+        GameManager.Instance.paused = true;
         EventSystem.current.SetSelectedGameObject(firstSelected);
         Cursor.lockState = CursorLockMode.None;
     }
 
     public void Resume()
     {
+        Time.timeScale = 1;
+        GameManager.Instance.input.Enable();
+        GameManager.Instance.paused = false;
         Cursor.lockState = CursorLockMode.Locked;
         gameObject.SetActive(false);
     }

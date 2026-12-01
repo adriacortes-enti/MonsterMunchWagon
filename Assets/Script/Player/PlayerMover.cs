@@ -3,7 +3,6 @@ using UnityEngine.InputSystem;
 
 public class PlayerMover : MonoBehaviour
 {
-    InputSystem_Actions input;
     public float speed;
     public float rotateSpeed;
     public GameObject cam;
@@ -16,35 +15,35 @@ public class PlayerMover : MonoBehaviour
     void Start()
     {
         rb = gameObject.GetComponent<Rigidbody>();
-
-        input = new InputSystem_Actions();
-        input.Enable();
     }
 
     // Update is called once per frame
     void Update()
     {
         //camara
-        transform.Rotate(0, Mouse.current.delta.ReadValue().x * rotateSpeed, 0);
+        if (!GameManager.Instance.paused)
+        {
+            transform.Rotate(0, Mouse.current.delta.ReadValue().x * rotateSpeed, 0);
 
-        cameraPitch = Mathf.Clamp(cameraPitch - Mouse.current.delta.ReadValue().y * rotateSpeed, -75f, 75f);
-        cam.transform.localRotation = Quaternion.Euler(cameraPitch, cam.transform.localEulerAngles.y, cam.transform.localEulerAngles.z);        
+            cameraPitch = Mathf.Clamp(cameraPitch - Mouse.current.delta.ReadValue().y * rotateSpeed, -75f, 75f);
+            cam.transform.localRotation = Quaternion.Euler(cameraPitch, cam.transform.localEulerAngles.y, cam.transform.localEulerAngles.z);  
+        }  
 
         //wasd
-        dir = input.Player.Move.ReadValue<Vector2>();
+        dir = GameManager.Instance.input.Player.Move.ReadValue<Vector2>();
         dir.z = dir.y;
         dir.y = 0;
 
         dir = transform.TransformDirection(dir);
 
         //lock mouse
-        if (Mouse.current.leftButton.isPressed)
+        if (GameManager.Instance.input.Player.Attack.WasPressedThisFrame())
         {
             Cursor.lockState = CursorLockMode.Locked;
         }
 
         //pause menu
-        if (input.UI.PauseMenu.WasPressedThisFrame() && !pauseUI.activeSelf)
+        if (GameManager.Instance.input.UI.PauseMenu.WasPressedThisFrame() && !pauseUI.activeSelf)
         {
             pauseUI.SetActive(true);
         }
