@@ -861,6 +861,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 5b50147efcca94a41952773c60bf26d2, type: 3}
+--- !u!114 &1419891722 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5338005800420272151, guid: 5b50147efcca94a41952773c60bf26d2, type: 3}
+  m_PrefabInstance: {fileID: 1419891721}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38bfce0be80884d48a9887db56356062, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIMoney
 --- !u!114 &1517377799 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 313127088613349934, guid: 309df09092b66cd4781b2e136dcfa075, type: 3}
@@ -953,6 +964,10 @@ PrefabInstance:
       propertyPath: distance
       value: 0.5
       objectReference: {fileID: 0}
+    - target: {fileID: 5800775468486693682, guid: 309df09092b66cd4781b2e136dcfa075, type: 3}
+      propertyPath: uIMoney
+      value: 
+      objectReference: {fileID: 1419891722}
     - target: {fileID: 6687459119066782269, guid: 309df09092b66cd4781b2e136dcfa075, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
