@@ -6,6 +6,8 @@ public class GameManager : MonoBehaviour
     public static GameManager Instance { get; private set; }
     public InputSystem_Actions input;
     public bool paused = false;
+    public GameObject pauseUI;
+    public GameObject settingsUI;
 
     void Awake()
     {

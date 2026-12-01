@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.SceneManagement;
 
 public class UIPause : MonoBehaviour
 {
@@ -25,11 +26,12 @@ public class UIPause : MonoBehaviour
 
     public void OpenSettings()
     {
-
+        GameManager.Instance.settingsUI.SetActive(true);
+        gameObject.SetActive(false);
     }
 
     public void Exit()
     {
-
+        SceneManager.LoadScene("MainMenu");
     }
 }

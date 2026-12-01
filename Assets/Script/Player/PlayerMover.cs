@@ -7,7 +7,6 @@ public class PlayerMover : MonoBehaviour
     public float rotateSpeed;
     public GameObject cam;
     float cameraPitch;
-    public GameObject pauseUI;
 
     Rigidbody rb;
     Vector3 dir;
@@ -43,9 +42,9 @@ public class PlayerMover : MonoBehaviour
         }
 
         //pause menu
-        if (GameManager.Instance.input.UI.PauseMenu.WasPressedThisFrame() && !pauseUI.activeSelf)
+        if (GameManager.Instance.input.UI.PauseMenu.WasPressedThisFrame() && !GameManager.Instance.pauseUI.activeSelf)
         {
-            pauseUI.SetActive(true);
+            GameManager.Instance.pauseUI.SetActive(true);
         }
     }
 
