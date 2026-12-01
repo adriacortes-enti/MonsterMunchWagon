@@ -8,6 +8,7 @@ public class PlayerMover : MonoBehaviour
     public float rotateSpeed;
     public GameObject cam;
     float cameraPitch;
+    public GameObject pauseUI;
 
     Rigidbody rb;
     Vector3 dir;
@@ -40,6 +41,12 @@ public class PlayerMover : MonoBehaviour
         if (Mouse.current.leftButton.isPressed)
         {
             Cursor.lockState = CursorLockMode.Locked;
+        }
+
+        //pause menu
+        if (input.UI.PauseMenu.WasPressedThisFrame() && !pauseUI.activeSelf)
+        {
+            pauseUI.SetActive(true);
         }
     }
 
