@@ -23,6 +23,13 @@ public class DrinkStation : Interactable
     {
         if (playerHand.heldObj)
         {
+            if (playerHand.heldObj.GetComponent<Ingredient>().itemID == "ice")
+            {
+                Destroy(playerHand.heldObj);
+                ice++;
+                return;
+            }
+
             for (int i = 0; i < playerHand.heldObj.GetComponent<Ingredient>().desiredStationsID.Count; i++)
             {
                 if (playerHand.heldObj.GetComponent<Ingredient>().desiredStationsID[i] == itemID)

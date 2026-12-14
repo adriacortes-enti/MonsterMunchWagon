@@ -10,8 +10,9 @@ public class CustomerHall : Interactable
     public TextMeshPro txtBox3;
 
     [Serialize]
-    //TODO future: Make different pools for each type of food (main, sides and drinks)
     public List<Ingredient> ordersPool;
+    public List<Ingredient> snacksPool;
+    public List<Ingredient> drinksPool;
     public List<Ingredient> orders;
     public List<bool> ordersStatus;
     public Ingredient completed;
@@ -82,9 +83,21 @@ public class CustomerHall : Interactable
             orders = new List<Ingredient>();
             ordersStatus = new List<bool>();
 
-            for (int i = 0; i < Random.Range(1, 4); i++) //entre 1 o 3 pedidos
+            int numOrders = Random.Range(1, 4); //entre 1 o 3 pedidos
+            for (int i = 0; i < numOrders; i++)
             {
-                orders.Add(ordersPool[Random.Range(0, ordersPool.Count)]);
+                switch (i)
+                {
+                    case 0:
+                        orders.Add(ordersPool[Random.Range(0, ordersPool.Count)]);
+                        break; 
+                    case 1:
+                        orders.Add(snacksPool[Random.Range(0, snacksPool.Count)]);
+                        break;
+                    case 2:
+                        orders.Add(drinksPool[Random.Range(0, drinksPool.Count)]);
+                        break;
+                }
             }
 
             for (int i = 0; i < 3; i++)

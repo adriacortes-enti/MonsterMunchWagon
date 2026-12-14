@@ -57,6 +57,7 @@ public class UIDrinks : MonoBehaviour
             if (useIce)
             {
                 currIng.result = sodaIce;
+                drinkStation.ice--;
             }
             else
             {
@@ -76,6 +77,7 @@ public class UIDrinks : MonoBehaviour
             if (useIce)
             {
                 currIng.result = berryIce;
+                drinkStation.ice--;
             }
             else
             {
@@ -95,6 +97,7 @@ public class UIDrinks : MonoBehaviour
             if (useIce)
             {
                 currIng.result = waterIce;
+                drinkStation.ice--;
             }
             else
             {
