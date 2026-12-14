@@ -11,59 +11,70 @@ public class Station : Interactable
     public GameObject food2;
     [Header("FRYER")]
     public bool useOil;
+    public int maxOil = 10;
     int oilLeft = 10;
     public GameObject oilMesh;
 
     protected override void ExecuteInteraction(PlayerInteractions playerHand)
     {
-        if (playerHand.heldObj && oilLeft > 0)
+        if (playerHand.heldObj)
         {
-            for (int i = 0; i < playerHand.heldObj.GetComponent<Ingredient>().desiredStationsID.Count; i++)
+            if (oilLeft > 0)
             {
-                if (playerHand.heldObj.GetComponent<Ingredient>().desiredStationsID[i] == itemID)
+                for (int i = 0; i < playerHand.heldObj.GetComponent<Ingredient>().desiredStationsID.Count; i++)
                 {
-                    Debug.Log("Working");
-                    if (!food1)
+                    if (playerHand.heldObj.GetComponent<Ingredient>().desiredStationsID[i] == itemID)
                     {
-                        food1 = playerHand.heldObj;
-                        playerHand.heldObj = null;
-
-                        food1.GetComponent<Ingredient>().plyrHand = foodPos1;
-                        food1.GetComponent<Rigidbody>().detectCollisions = true;
-                        food1.GetComponent<Ingredient>().parentStation = this;
-                        food1.GetComponent<Ingredient>().stationSlot = 1;
-
-                        food1.GetComponent<Ingredient>().isCooking = true;
-                    }
-                    else if (!food2)
-                    {
-                        food2 = playerHand.heldObj;
-                        playerHand.heldObj = null;
-
-                        food2.GetComponent<Ingredient>().plyrHand = foodPos2;
-                        food2.GetComponent<Rigidbody>().detectCollisions = true;
-                        food2.GetComponent<Ingredient>().parentStation = this;
-                        food2.GetComponent<Ingredient>().stationSlot = 2;
-
-                        food2.GetComponent<Ingredient>().isCooking = true;
-                    }
-
-                    if (useOil)
-                    {
-                        oilLeft--;
-                        if (oilLeft == 0)
+                        Debug.Log("Working");
+                        if (!food1)
                         {
-                            oilMesh.SetActive(false);
-                            food1.GetComponent<Ingredient>().isCooking = false;
-                            food2.GetComponent<Ingredient>().isCooking = false;
+                            food1 = playerHand.heldObj;
+                            playerHand.heldObj = null;
+
+                            food1.GetComponent<Ingredient>().plyrHand = foodPos1;
+                            food1.GetComponent<Rigidbody>().detectCollisions = true;
+                            food1.GetComponent<Ingredient>().parentStation = this;
+                            food1.GetComponent<Ingredient>().stationSlot = 1;
+
+                            food1.GetComponent<Ingredient>().isCooking = true;
                         }
+                        else if (!food2)
+                        {
+                            food2 = playerHand.heldObj;
+                            playerHand.heldObj = null;
+
+                            food2.GetComponent<Ingredient>().plyrHand = foodPos2;
+                            food2.GetComponent<Rigidbody>().detectCollisions = true;
+                            food2.GetComponent<Ingredient>().parentStation = this;
+                            food2.GetComponent<Ingredient>().stationSlot = 2;
+
+                            food2.GetComponent<Ingredient>().isCooking = true;
+                        }
+
+                        if (useOil)
+                        {
+                            oilLeft--;
+                            if (oilLeft == 0)
+                            {
+                                oilMesh.SetActive(false);
+                                food1.GetComponent<Ingredient>().isCooking = false;
+                                food2.GetComponent<Ingredient>().isCooking = false;
+                            }
+                        }
+                        return;
                     }
-                    return;
+                    else
+                    {
+                        Debug.Log("no se puede cocinar esto aqui");
+                    }
                 }
-                else
-                {
-                    Debug.Log("no se puede cocinar esto aqui");
-                }
+            }
+
+            if (playerHand.heldObj.GetComponent<Ingredient>().itemID == "oil" && oilLeft < maxOil)
+            {
+                Destroy(playerHand.heldObj);
+                playerHand.heldObj = null;
+                oilLeft = maxOil;
             }
         }
     }

@@ -188,14 +188,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Ingredient
   pickUpObject: 1
   plyrHand: {fileID: 0}
-  itemID: bun
+  itemID: oil
   parentStation: {fileID: 0}
   stationSlot: 0
   isCooking: 0
   cookTime: 0
   result: {fileID: 0}
   mergeResult: {fileID: 3065337652900493637, guid: e7cba92aac4adaa42861f9353c7cbe22, type: 3}
-  itemTitle: Bread Bun
+  itemTitle: Oil
   price: 0
   desiredStationsID:
   - cooked_sausage
