@@ -25,7 +25,7 @@ Transform:
   m_GameObject: {fileID: 998672147053391805}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.2, y: 0.1, z: 0.17}
+  m_LocalPosition: {x: -0.2, y: 0.1, z: 0.2}
   m_LocalScale: {x: 1, y: 1, z: 2}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -56,7 +56,7 @@ Transform:
   m_GameObject: {fileID: 4757309420447702267}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.2, y: 0.1, z: 0.17}
+  m_LocalPosition: {x: 0.2, y: 0.1, z: 0.2}
   m_LocalScale: {x: 1, y: 1, z: 2}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -72,7 +72,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2035970696977709247}
   - component: {fileID: 7409450926514944510}
-  - component: {fileID: 7947059786417949427}
+  - component: {fileID: 225830859896617358}
   m_Layer: 0
   m_Name: DrinkMachine
   m_TagString: Untagged
@@ -123,7 +123,7 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 126
   m_CollisionDetection: 0
---- !u!114 &7947059786417949427
+--- !u!114 &225830859896617358
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -132,18 +132,25 @@ MonoBehaviour:
   m_GameObject: {fileID: 7315237615611048182}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 22bdb9fb946b2ab47bf471364e97bf9a, type: 3}
+  m_Script: {fileID: 11500000, guid: 541d5f13209039b4fac19f8d2f710203, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Station
+  m_EditorClassIdentifier: Assembly-CSharp::DrinkStation
   pickUpObject: 0
   plyrHand: {fileID: 0}
-  itemID: parrilla
-  foodPos1: {fileID: 998672147053391805}
-  foodPos2: {fileID: 0}
+  itemID: drink_machine
+  foodPos1: {fileID: 4757309420447702267}
+  foodPos2: {fileID: 998672147053391805}
   food1: {fileID: 0}
   food2: {fileID: 0}
-  useOil: 0
-  oilMesh: {fileID: 0}
+  ui: {fileID: 0}
+  maxSoda: 15
+  soda: 15
+  maxStrawberry: 15
+  strawberry: 15
+  maxWater: 15
+  water: 15
+  maxIce: 5
+  ice: 5
 --- !u!1001 &8305046140700925267
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -5,6 +5,7 @@ using UnityEngine;
 public class Ingredient : Interactable
 {
     public Station parentStation;
+    public DrinkStation parentDrinkStation;
     public int stationSlot;
     public bool isCooking = false;
 
@@ -31,7 +32,8 @@ public class Ingredient : Interactable
             else
             {
                 isCooking = false;
-                parentStation.CookIngredient(stationSlot);
+                if (parentStation) parentStation.CookIngredient(stationSlot);
+                else if (parentDrinkStation) parentDrinkStation.CookIngredient(stationSlot);
             }
         }
     }
@@ -74,6 +76,17 @@ public class Ingredient : Interactable
         {
             if (stationSlot == 1) parentStation.food1 = null;
             else if (stationSlot == 2) parentStation.food2 = null;
+
+            parentStation = null;
+            stationSlot = 0;
+
+            isCooking = false;
+        }
+
+        if (parentDrinkStation)
+        {
+            if (stationSlot == 1) parentDrinkStation.food1 = null;
+            else if (stationSlot == 2) parentDrinkStation.food2 = null;
 
             parentStation = null;
             stationSlot = 0;
