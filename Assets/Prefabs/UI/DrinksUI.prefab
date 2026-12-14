@@ -1777,6 +1777,8 @@ MonoBehaviour:
   waterAmount: {fileID: 4897125819246731262}
   iceAmount: {fileID: 6069108371112965976}
   drinkStation: {fileID: 0}
+  currIng: {fileID: 0}
+  checkbox: {fileID: 636967486563158765}
   useIce: 0
   soda: {fileID: 3065337652900493637, guid: aefaa60441161e54d80fc7541c14a466, type: 3}
   berry: {fileID: 3065337652900493637, guid: 8bf48d6c6f42e21499722375df779d65, type: 3}

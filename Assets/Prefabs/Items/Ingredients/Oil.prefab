@@ -190,15 +190,15 @@ MonoBehaviour:
   plyrHand: {fileID: 0}
   itemID: oil
   parentStation: {fileID: 0}
+  parentDrinkStation: {fileID: 0}
   stationSlot: 0
   isCooking: 0
   cookTime: 0
   result: {fileID: 0}
-  mergeResult: {fileID: 3065337652900493637, guid: e7cba92aac4adaa42861f9353c7cbe22, type: 3}
+  mergeResult: {fileID: 0}
   itemTitle: Oil
   price: 0
-  desiredStationsID:
-  - cooked_sausage
+  desiredStationsID: []
 --- !u!1 &7991413800864113883
 GameObject:
   m_ObjectHideFlags: 0

@@ -1,6 +1,8 @@
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.UI;
 
 public class UIDrinks : MonoBehaviour
 {
@@ -11,6 +13,7 @@ public class UIDrinks : MonoBehaviour
     public TMP_Text iceAmount;
     public DrinkStation drinkStation;
     public Ingredient currIng;
+    public GameObject checkbox;
     public bool useIce;
     [Header("RESULTS")]
     public GameObject soda;
@@ -26,6 +29,10 @@ public class UIDrinks : MonoBehaviour
         GameManager.Instance.input.Disable();
         Cursor.lockState = CursorLockMode.None;
         GameManager.Instance.paused = true;
+
+        checkbox.GetComponent<Toggle>().isOn = false;
+        if (drinkStation.ice == 0) checkbox.GetComponent<Toggle>().interactable = false;
+        else checkbox.GetComponent<Toggle>().interactable = true;
 
         sodaAmount.text = "x" + drinkStation.soda;
         berryAmount.text = "x" + drinkStation.strawberry;

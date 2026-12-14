@@ -57,8 +57,8 @@ public class Station : Interactable
                             if (oilLeft == 0)
                             {
                                 oilMesh.SetActive(false);
-                                food1.GetComponent<Ingredient>().isCooking = false;
-                                food2.GetComponent<Ingredient>().isCooking = false;
+                                if (food1) food1.GetComponent<Ingredient>().isCooking = false;
+                                if (food2) food2.GetComponent<Ingredient>().isCooking = false;
                             }
                         }
                         return;
@@ -75,6 +75,10 @@ public class Station : Interactable
                 Destroy(playerHand.heldObj);
                 playerHand.heldObj = null;
                 oilLeft = maxOil;
+
+                oilMesh.SetActive(true);
+                if (food1) food1.GetComponent<Ingredient>().isCooking = true;
+                if (food2) food2.GetComponent<Ingredient>().isCooking = true;
             }
         }
     }
