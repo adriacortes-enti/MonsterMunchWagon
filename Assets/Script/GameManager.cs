@@ -8,6 +8,9 @@ public class GameManager : MonoBehaviour
     public bool paused = false;
     public GameObject pauseUI;
     public GameObject settingsUI;
+    [Header("ECONOMY")]
+    public int currency = 0;
+    public UIMoney uIMoney;
     [Header("INGREDIENTS")]
     public int meatAm = 5;
     public int sausageAm = 5;
@@ -56,5 +59,11 @@ public class GameManager : MonoBehaviour
     public void Selfdestroy() 
     {
         Destroy( gameObject); Instance = null;
+    }
+
+    public void GetMoney(int amount)
+    {
+        currency += amount;
+        uIMoney.UpdateMoney(currency);
     }
 }
