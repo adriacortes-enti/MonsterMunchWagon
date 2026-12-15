@@ -5,11 +5,14 @@ public class BuyButton : MonoBehaviour
 {
     GameManager gm;
     public TMP_Text txt;
+    public TMP_Text txtPrice;
     public string id;
+    public int price;
 
     private void Start()
     {
         gm = GameManager.Instance;
+        txtPrice.text = "$" + price;
     }
     private void Update()
     {
@@ -21,58 +24,58 @@ public class BuyButton : MonoBehaviour
         switch (id)
         {
             case "meat":
-                if (gm.currency >= 10)
+                if (gm.currency >= price)
                 {
-                    gm.GetMoney(-10);
+                    gm.GetMoney(-price);
                     gm.meatAm++;
                 }
                 break;
             case "sausage":
-                if (gm.currency >= 5)
+                if (gm.currency >= price)
                 {
-                    gm.GetMoney(-5);
+                    gm.GetMoney(-price);
                     gm.sausageAm++;
                 }
                 break;
             case "bun":
-                if (gm.currency >= 3)
+                if (gm.currency >= price)
                 {
-                    gm.GetMoney(-3);
+                    gm.GetMoney(-price);
                     gm.bunsAm++;
                 }
                 break;
             case "fries_frozen":
-                if (gm.currency >= 5)
+                if (gm.currency >= price)
                 {
-                    gm.GetMoney(-5);
+                    gm.GetMoney(-price);
                     gm.friesAm++;
                 }
                 break;
             case "case":
-                if (gm.currency >= 3)
+                if (gm.currency >= price)
                 {
-                    gm.GetMoney(-3);
+                    gm.GetMoney(-price);
                     gm.bagAm++;
                 }
                 break;
             case "oil":
-                if (gm.currency >= 15)
+                if (gm.currency >= price)
                 {
-                    gm.GetMoney(-15);
+                    gm.GetMoney(-price);
                     gm.oilCanAm++;
                 }
                 break;
             case "cup":
-                if (gm.currency >= 3)
+                if (gm.currency >= price)
                 {
-                    gm.GetMoney(-3);
+                    gm.GetMoney(-price);
                     gm.cupAm++;
                 }
                 break;
             case "ice":
-                if (gm.currency >= 3)
+                if (gm.currency >= price)
                 {
-                    gm.GetMoney(-3);
+                    gm.GetMoney(-price);
                     gm.iceAm++;
                 }
                 break;

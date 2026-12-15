@@ -881,6 +881,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6162537806215139968, guid: 25ac43d901621184d95a4d14696fe53e, type: 3}
+      propertyPath: drinkStation
+      value: 
+      objectReference: {fileID: 961897354}
     - target: {fileID: 7201464824929252867, guid: 25ac43d901621184d95a4d14696fe53e, type: 3}
       propertyPath: m_Name
       value: ComputerUI
@@ -1981,6 +1985,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 680600190833845564, guid: 926b29ad4ffdc2547b0d0782e702c979, type: 3}
   m_PrefabInstance: {fileID: 921758931}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &961897354 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 225830859896617358, guid: 3af8e3eca89c2bf4796b0b6d0e91c38a, type: 3}
+  m_PrefabInstance: {fileID: 2032657552}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 541d5f13209039b4fac19f8d2f710203, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DrinkStation
 --- !u!1001 &1138554716
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2172,7 +2187,7 @@ PrefabInstance:
     - target: {fileID: 2323083052811593138, guid: e4df34870c715e741afc510661a3cf2b, type: 3}
       propertyPath: playerEconomy
       value: 
-      objectReference: {fileID: 2109832846}
+      objectReference: {fileID: 0}
     - target: {fileID: 4212169820078373900, guid: e4df34870c715e741afc510661a3cf2b, type: 3}
       propertyPath: m_Name
       value: CustomerHall
@@ -3391,17 +3406,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 309df09092b66cd4781b2e136dcfa075, type: 3}
---- !u!114 &2109832846 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 5800775468486693682, guid: 309df09092b66cd4781b2e136dcfa075, type: 3}
-  m_PrefabInstance: {fileID: 2109832845}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fbfabb1b462cb30479ed8ab4510aa29a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerEconomy
 --- !u!1 &2137256579
 GameObject:
   m_ObjectHideFlags: 0
