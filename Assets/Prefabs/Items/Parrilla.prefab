@@ -256,3 +256,7 @@ MonoBehaviour:
   foodPos2: {fileID: 5583786047525779272}
   food1: {fileID: 0}
   food2: {fileID: 0}
+  useSmoke: 1
+  useOil: 0
+  maxOil: 10
+  oilMesh: {fileID: 0}

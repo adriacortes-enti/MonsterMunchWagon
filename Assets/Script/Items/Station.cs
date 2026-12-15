@@ -9,6 +9,7 @@ public class Station : Interactable
 
     public GameObject food1;
     public GameObject food2;
+    public bool useSmoke;
     [Header("FRYER")]
     public bool useOil;
     public int maxOil = 10;
@@ -37,6 +38,11 @@ public class Station : Interactable
                             food1.GetComponent<Ingredient>().stationSlot = 1;
 
                             food1.GetComponent<Ingredient>().isCooking = true;
+
+                            if (useSmoke)
+                            {
+                                food1.GetComponent<Ingredient>().smokeParticle.SetActive(true);
+                            }
                         }
                         else if (!food2)
                         {
@@ -49,6 +55,11 @@ public class Station : Interactable
                             food2.GetComponent<Ingredient>().stationSlot = 2;
 
                             food2.GetComponent<Ingredient>().isCooking = true;
+
+                            if (useSmoke)
+                            {
+                                food2.GetComponent<Ingredient>().smokeParticle.SetActive(true);
+                            }
                         }
 
                         if (useOil)
@@ -99,6 +110,11 @@ public class Station : Interactable
             food1.GetComponent<Ingredient>().stationSlot = 1;
 
             food1.GetComponent<Ingredient>().isCooking = true;
+
+            if (useSmoke)
+            {
+                food1.GetComponent<Ingredient>().smokeParticle.SetActive(true);
+            }
         }
         else if (slot == 2)
         {
@@ -113,6 +129,11 @@ public class Station : Interactable
             food2.GetComponent<Ingredient>().stationSlot = 2;
 
             food2.GetComponent<Ingredient>().isCooking = true;
+
+            if (useSmoke)
+            {
+                food2.GetComponent<Ingredient>().smokeParticle.SetActive(true);
+            }
         }
 
         if (useOil)

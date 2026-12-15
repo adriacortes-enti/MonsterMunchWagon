@@ -8,7 +8,7 @@ public class Ingredient : Interactable
     public DrinkStation parentDrinkStation;
     public int stationSlot;
     public bool isCooking = false;
-
+    public GameObject smokeParticle;
     public float cookTime;
     public GameObject result; //para cocinas
     public GameObject mergeResult; //para fusionar (pan + salchicha)
@@ -117,6 +117,11 @@ public class Ingredient : Interactable
     public override void Interact(PlayerInteractions playerHand)
     {
         base.Interact(playerHand);
+
+        if (pickUpObject)
+        {
+            smokeParticle.SetActive(false);
+        }
 
         //usar desiredStationID con una ID de objeto si los ingredientes sedeben fusionar
         //por ejemplo pan + salchicha
