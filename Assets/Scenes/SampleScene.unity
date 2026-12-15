@@ -1633,6 +1633,52 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &591520037
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 591520039}
+  - component: {fileID: 591520040}
+  m_Layer: 0
+  m_Name: settingsManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &591520039
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 591520037}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 2.14423, y: -0, z: -1.486}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &591520040
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 591520037}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e1e6bf1bcba7d29428560250be40f97a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Settings
+  setFov: 60
+  setSens: 0.1
 --- !u!1 &727617735
 GameObject:
   m_ObjectHideFlags: 0
@@ -1756,6 +1802,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 75a16c153e9d18c41aee403df464fb7b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Computer
+--- !u!1 &793736542 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3749404141595677835, guid: 309df09092b66cd4781b2e136dcfa075, type: 3}
+  m_PrefabInstance: {fileID: 2109832845}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &808967922
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3677,6 +3728,7 @@ MonoBehaviour:
   paused: 0
   pauseUI: {fileID: 1138554717}
   settingsUI: {fileID: 921758932}
+  player: {fileID: 793736542}
   currency: 0
   uIMoney: {fileID: 1419891722}
   meatAm: 5
@@ -3725,6 +3777,7 @@ SceneRoots:
   - {fileID: 1307544955}
   - {fileID: 178935363}
   - {fileID: 2137256581}
+  - {fileID: 591520039}
   - {fileID: 443100676}
   - {fileID: 2032657552}
   - {fileID: 81844615}

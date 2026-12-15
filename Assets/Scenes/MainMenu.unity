@@ -257,6 +257,17 @@ MonoBehaviour:
   paused: 0
   pauseUI: {fileID: 0}
   settingsUI: {fileID: 0}
+  player: {fileID: 0}
+  currency: 0
+  uIMoney: {fileID: 0}
+  meatAm: 5
+  sausageAm: 5
+  bunsAm: 5
+  friesAm: 5
+  bagAm: 5
+  oilCanAm: 5
+  cupAm: 5
+  iceAm: 5
 --- !u!4 &180276964
 Transform:
   m_ObjectHideFlags: 0
@@ -601,6 +612,52 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 7201464824929252867, guid: 926b29ad4ffdc2547b0d0782e702c979, type: 3}
   m_PrefabInstance: {fileID: 1729905206}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1860771742
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1860771743}
+  - component: {fileID: 1860771744}
+  m_Layer: 0
+  m_Name: settingsManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1860771743
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1860771742}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 2.14423, y: -0, z: -1.486}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1860771744
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1860771742}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e1e6bf1bcba7d29428560250be40f97a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Settings
+  setFov: 60
+  setSens: 0.1
 --- !u!1 &1983855472
 GameObject:
   m_ObjectHideFlags: 0
@@ -690,3 +747,4 @@ SceneRoots:
   - {fileID: 1729905206}
   - {fileID: 1983855475}
   - {fileID: 180276964}
+  - {fileID: 1860771743}

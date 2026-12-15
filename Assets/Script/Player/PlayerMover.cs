@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -14,6 +15,8 @@ public class PlayerMover : MonoBehaviour
     void Start()
     {
         rb = gameObject.GetComponent<Rigidbody>();
+        rotateSpeed = Settings.Instance.setSens;
+        GetComponentInChildren<Camera>().fieldOfView = Settings.Instance.setFov;
     }
 
     // Update is called once per frame

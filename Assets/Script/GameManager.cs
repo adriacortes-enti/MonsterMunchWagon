@@ -8,6 +8,7 @@ public class GameManager : MonoBehaviour
     public bool paused = false;
     public GameObject pauseUI;
     public GameObject settingsUI;
+    public GameObject player;
     [Header("ECONOMY")]
     public int currency = 0;
     public UIMoney uIMoney;
