@@ -5,10 +5,12 @@ public abstract class Interactable : MonoBehaviour
     public bool pickUpObject = false;
     public GameObject plyrHand;
     public string itemID;
+    public bool onFire;
+    public GameObject fireParticle;
 
     public virtual void Interact(PlayerInteractions playerHand) 
     {
-        ExecuteInteraction(playerHand);
+        if (!onFire) ExecuteInteraction(playerHand);        
 
         if (pickUpObject && !playerHand.heldObj)
         {
@@ -21,6 +23,12 @@ public abstract class Interactable : MonoBehaviour
             gameObject.GetComponent<Rigidbody>().linearVelocity = Vector3.zero;
             gameObject.GetComponent<Rigidbody>().angularVelocity = Vector3.zero;
             plyrHand = playerHand.gameObject;            
+        }
+
+        if (playerHand.heldObj && playerHand.heldObj.GetComponent<Ingredient>().itemID == "fire_ext" && onFire)
+        {
+            onFire = false;
+            fireParticle.SetActive(false);
         }
     }
 

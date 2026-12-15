@@ -16,6 +16,8 @@ public class CustomerHall : Interactable
     public List<Ingredient> orders;
     public List<bool> ordersStatus;
     public Ingredient completed;
+    public List<Interactable> stations;
+    int type;
 
     private void Start()
     {
@@ -81,6 +83,15 @@ public class CustomerHall : Interactable
         {
             orders = new List<Ingredient>();
             ordersStatus = new List<bool>();
+
+            type = Random.Range(0, 2);
+
+            if (type == 1) //fireman
+            {
+                int random = Random.Range(1, stations.Count);
+                stations[random].onFire = true;
+                stations[random].fireParticle.SetActive(true);
+            }
 
             int numOrders = Random.Range(1, 4); //entre 1 o 3 pedidos
             for (int i = 0; i < numOrders; i++)

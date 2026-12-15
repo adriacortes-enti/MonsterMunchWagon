@@ -118,7 +118,7 @@ public class Ingredient : Interactable
     {
         base.Interact(playerHand);
 
-        if (pickUpObject)
+        if (pickUpObject && smokeParticle)
         {
             smokeParticle.SetActive(false);
         }
