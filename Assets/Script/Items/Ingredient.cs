@@ -15,10 +15,86 @@ public class Ingredient : Interactable
 
     public string itemTitle;
     public int price;
+    GameManager gm;
 
     [Serialize]
     public List<string> desiredStationsID;
-        
+
+    public void TrySpawn(PlayerInteractions playerHand)
+    {
+        gm = GameManager.Instance;
+
+        switch (itemID)
+        {
+            case "meat":
+                if (gm.meatAm <= 0)
+                {
+                    Destroy(gameObject);
+                    return;
+                }
+                gm.meatAm--;
+                break;
+            case "sausage":
+                if (gm.sausageAm <= 0)
+                {
+                    Destroy(gameObject);
+                    return;
+                }
+                gm.sausageAm--;
+                break;
+            case "bun":
+                if (gm.bunsAm <= 0)
+                {
+                    Destroy(gameObject);
+                    return;
+                }
+                gm.bunsAm--;
+                break;
+            case "fries_frozen":
+                if (gm.friesAm <= 0)
+                {
+                    Destroy(gameObject);
+                    return;
+                }
+                gm.friesAm--;
+                break;
+            case "case":
+                if (gm.bagAm <= 0)
+                {
+                    Destroy(gameObject);
+                    return;
+                }
+                gm.bagAm--;
+                break;
+            case "oil":
+                if (gm.oilCanAm <= 0)
+                {
+                    Destroy(gameObject);
+                    return;
+                }
+                gm.oilCanAm--;
+                break;
+            case "cup":
+                if (gm.cupAm <= 0)
+                {
+                    Destroy(gameObject);
+                    return;
+                }
+                gm.cupAm--;
+                break;
+            case "ice":
+                if (gm.iceAm <= 0)
+                {
+                    Destroy(gameObject);
+                    return;
+                }
+                gm.iceAm--;
+                break;
+        }
+
+        Interact(playerHand);
+    }
+
     protected override void Update()
     {
         base.Update(); //run parent update

@@ -17,7 +17,7 @@ public class IngredientBox : Interactable
         if (!playerHand.heldObj)
         {
             GameObject createdItem = Instantiate(item);
-            createdItem.GetComponent<Interactable>().Interact(playerHand);
+            createdItem.GetComponent<Ingredient>().TrySpawn(playerHand);
         }
     }
 }

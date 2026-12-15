@@ -8,6 +8,15 @@ public class GameManager : MonoBehaviour
     public bool paused = false;
     public GameObject pauseUI;
     public GameObject settingsUI;
+    [Header("INGREDIENTS")]
+    public int meatAm = 5;
+    public int sausageAm = 5;
+    public int bunsAm = 5;
+    public int friesAm = 5;
+    public int bagAm = 5;
+    public int oilCanAm = 5;
+    public int cupAm = 5;
+    public int iceAm = 5;
 
     void Awake()
     {

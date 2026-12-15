@@ -3277,6 +3277,14 @@ MonoBehaviour:
   paused: 0
   pauseUI: {fileID: 1138554717}
   settingsUI: {fileID: 921758932}
+  meatAm: 5
+  sausageAm: 5
+  bunsAm: 5
+  friesAm: 5
+  bagAm: 5
+  oilCanAm: 5
+  cupAm: 5
+  iceAm: 5
 --- !u!4 &2137256581
 Transform:
   m_ObjectHideFlags: 0
