@@ -570,6 +570,8 @@ MonoBehaviour:
   orders: []
   ordersStatus: 01
   completed: {fileID: 3177029448393581109, guid: f4b4f1e1b9062a9478f487400f8dcaa6, type: 3}
+  useTime: 1
+  orderTimeLimit: 60
   stations: []
 --- !u!65 &3994760002586274950
 BoxCollider:

@@ -60,6 +60,7 @@ public class UITutorial : MonoBehaviour
         switch (val)
         {
             case 0:
+                gm.hall.useTime = false;
                 signTitle.text = "WELCOME";
                 signText.text = "In Monster Munch Wagon, you run you very own food van. You must prepare meals for your customers, who are stong fantasy creatures, so try to avoid getting them angry.";
                 ShowSign();
@@ -132,6 +133,7 @@ public class UITutorial : MonoBehaviour
                 ShowSign();
                 break;
             case 18:
+                drinks.SetActive(false);
                 customer.SetActive(true);
                 break;
             case 19:

@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 public class GameManager : MonoBehaviour
 {
@@ -8,6 +9,7 @@ public class GameManager : MonoBehaviour
     public bool paused = false;
     public GameObject pauseUI;
     public GameObject settingsUI;
+    public Image timer;
     public GameObject player;
     [Header("TUTORIAL")]
     public UITutorial tut;

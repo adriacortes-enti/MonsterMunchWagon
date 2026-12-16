@@ -16,6 +16,9 @@ public class CustomerHall : Interactable
     public List<Ingredient> orders;
     public List<bool> ordersStatus;
     public Ingredient completed;
+    public bool useTime;
+    public float orderTimeLimit = 60f;
+    public float orderTimeRemaining;
     public List<Interactable> stations;
     int type;
 
@@ -29,7 +32,26 @@ public class CustomerHall : Interactable
     {
         base.Update(); //run parent update
 
-        
+        if (!useTime || orders.Count == 0) return;
+
+        orderTimeRemaining -= Time.deltaTime;
+        GameManager.Instance.timer.fillAmount = Mathf.Clamp01(orderTimeRemaining / orderTimeLimit);
+        if (orderTimeRemaining <= 0f)
+        {
+            for (int i = 0; i < ordersStatus.Count; i++)
+            {
+                ordersStatus[i] = true;
+            }
+
+            for (int i = 0; i <= 3; i++)
+            {
+                int random = Random.Range(1, stations.Count);
+                stations[random].onFire = true;
+                stations[random].fireParticle.SetActive(true);
+            }
+
+            UpdateCustomer();
+        }
     }
 
     protected override void ExecuteInteraction(PlayerInteractions playerHand)
@@ -92,6 +114,15 @@ public class CustomerHall : Interactable
 
             type = Random.Range(0, 2);
 
+            if (GameManager.Instance.hasPlayedTutorial)
+            {
+                useTime = true;
+            }
+            else
+            {
+                useTime= false;
+            }
+
             if (GameManager.Instance.hasPlayedTutorial && type == 1) //fireman
             {
                 int random = Random.Range(1, stations.Count);
@@ -105,7 +136,7 @@ public class CustomerHall : Interactable
             }
             else if (GameManager.Instance.tutorialStage == 7)
             {
-                orders.Add(ordersPool[1]);
+                orders.Add(ordersPool[2]);
                 orders.Add(snacksPool[0]);
                 orders.Add(drinksPool[3]);
             }
@@ -164,6 +195,8 @@ public class CustomerHall : Interactable
             {
                 ordersStatus.Add(false);
             }
+
+            orderTimeRemaining = orderTimeLimit;
         }
     }
 }
