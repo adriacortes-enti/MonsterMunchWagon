@@ -134,6 +134,11 @@ public class Ingredient : Interactable
         {
             if (playerHand.heldObj.GetComponent<Ingredient>().desiredStationsID[i] == itemID)
             {
+                if (GameManager.Instance.tutorialStage == 10)
+                {
+                    GameManager.Instance.Tut();
+                }
+
                 GameObject resultTmp;
                 resultTmp = playerHand.heldObj.GetComponent<Ingredient>().mergeResult;
                 resultTmp = Instantiate(resultTmp);

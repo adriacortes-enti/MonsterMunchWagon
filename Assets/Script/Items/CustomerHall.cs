@@ -38,7 +38,7 @@ public class CustomerHall : Interactable
         {
             if (playerHand.heldObj && playerHand.heldObj.GetComponent<Ingredient>().itemID == orders[i].itemID)
             {
-                if (GameManager.Instance.tutorialStage == 6)
+                if (GameManager.Instance.tutorialStage == 6 || GameManager.Instance.tutorialStage == 11 || GameManager.Instance.tutorialStage == 18)
                 {
                     GameManager.Instance.Tut();
                 }
@@ -102,6 +102,12 @@ public class CustomerHall : Interactable
             if (GameManager.Instance.tutorialStage == 0 && !GameManager.Instance.hasPlayedTutorial)
             {
                 orders.Add(ordersPool[0]);
+            }
+            else if (GameManager.Instance.tutorialStage == 7)
+            {
+                orders.Add(ordersPool[1]);
+                orders.Add(snacksPool[0]);
+                orders.Add(drinksPool[3]);
             }
             else
             {

@@ -15,8 +15,7 @@ public class DrinkStation : Interactable
     public int strawberry = 15;
     public int maxWater = 15;
     public int water = 15;
-    public int maxIce = 5;
-    public int ice = 5;
+    public int ice;
 
 
     protected override void ExecuteInteraction(PlayerInteractions playerHand)
@@ -27,6 +26,11 @@ public class DrinkStation : Interactable
             {
                 Destroy(playerHand.heldObj);
                 ice++;
+
+                if (GameManager.Instance.tutorialStage == 15)
+                {
+                    GameManager.Instance.Tut();
+                }
                 return;
             }
 
@@ -75,6 +79,11 @@ public class DrinkStation : Interactable
 
     public void CookIngredient(int slot)
     {
+        if (GameManager.Instance.tutorialStage == 17)
+        {
+            GameManager.Instance.Tut();
+        }
+
         GameObject result;
         if (slot == 1)
         {

@@ -26,6 +26,12 @@ public class UIComputer : MonoBehaviour
         GameManager.Instance.input.Enable();
         Cursor.lockState = CursorLockMode.Locked;
         GameManager.Instance.paused = false;
+
+        if (gm.tutorialStage == 13)
+        {
+            gm.Tut();
+        }
+
         gameObject.SetActive(false);
     }
 

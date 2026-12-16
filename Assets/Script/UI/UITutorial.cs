@@ -13,6 +13,10 @@ public class UITutorial : MonoBehaviour
     public GameObject ingredientBox;
     public GameObject grill;
     public GameObject customer;
+    public GameObject fryer;
+    public GameObject friesCase;
+    public GameObject pc;
+    public GameObject drinks;
 
     void Start()
     {
@@ -82,6 +86,54 @@ public class UITutorial : MonoBehaviour
                 customer.SetActive(true);
                 break;
             case 7:
+                customer.SetActive(false);
+                signTitle.text = "FRYER";
+                signText.text = "Good job! The next order seems to be harder. You will have to learn a few new things to complete it. To start off, grab some frozen fries from the box and toss them on the fryer.";
+                ShowSign();
+                break;
+            case 8:
+                fryer.SetActive(true);
+                break;
+            case 9:
+                signTitle.text = "PACK THE FRIES";
+                signText.text = "Grab an empty bag of fries from the box. Once the fries are ready, use the bag on them to pack them up then give them to the customer.";
+                ShowSign();
+                break;
+            case 10:
+                friesCase.SetActive(true);
+                break;
+            case 11:
+                friesCase.SetActive(false);
+                fryer.SetActive(false);
+                customer.SetActive(true);
+                break;
+            case 12:
+                customer.SetActive(false);
+                signTitle.text = "BUYING INGREDIENTS";
+                signText.text = "The customer is asking for an Iced Soda, but you don't have any ice cubes left. At the computer, you can buy any ingredient you need and refill your drinks at any moment. Head to the computer and buy some ice for your drinks.";
+                ShowSign();
+                break;
+            case 13:
+                pc.SetActive(true);
+                break;
+            case 14:
+                pc.SetActive(false);
+                signTitle.text = "RE-STOCKING ICE";
+                signText.text = "Grab an ice cube from the box and place it into your drink machine.";
+                ShowSign();
+                break;
+            case 15:
+                drinks.SetActive(true);
+                break;
+            case 16:
+                signTitle.text = "PREPARING DRINKS";
+                signText.text = "Grab a plastic cup from the box and use it on the Drinks machine. When you are preparing the drink, enable the 'Use Ice' option and choose the 'Soda' recipe. Once it's filled, give it to the customer.";
+                ShowSign();
+                break;
+            case 18:
+                customer.SetActive(true);
+                break;
+            case 19:
                 customer.SetActive(false);
                 break;
         }

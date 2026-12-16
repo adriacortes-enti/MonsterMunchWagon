@@ -28,7 +28,7 @@ public class Station : Interactable
                     {
                         Debug.Log("Working");
 
-                        if (GameManager.Instance.tutorialStage == 3)
+                        if (GameManager.Instance.tutorialStage == 3 || GameManager.Instance.tutorialStage == 8)
                         {
                             GameManager.Instance.Tut();
                         }
