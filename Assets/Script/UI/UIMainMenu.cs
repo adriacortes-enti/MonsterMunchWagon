@@ -21,8 +21,7 @@ public class UIMainMenu : MonoBehaviour
 
     public void PlayGame()
     {
-        Cursor.lockState = CursorLockMode.Locked;
-        GameManager.Instance.Selfdestroy();
+        if (GameManager.Instance.hasPlayedTutorial) Cursor.lockState = CursorLockMode.Locked;
         SceneManager.LoadScene("SampleScene");
     }
 }

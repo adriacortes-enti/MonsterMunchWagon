@@ -27,6 +27,11 @@ public class Ingredient : Interactable
         switch (itemID)
         {
             case "meat":
+                if (gm.tutorialStage == 2)
+                {
+                    gm.Tut();
+                }
+
                 if (gm.meatAm <= 0)
                 {
                     Destroy(gameObject);
@@ -153,6 +158,11 @@ public class Ingredient : Interactable
 
     protected override void ExecuteInteraction(PlayerInteractions playerHand)
     {
+        if (GameManager.Instance.tutorialStage == 5)
+        {
+            GameManager.Instance.Tut();
+        }
+
         if (parentStation)
         {
             if (stationSlot == 1) parentStation.food1 = null;

@@ -27,6 +27,12 @@ public class Station : Interactable
                     if (playerHand.heldObj.GetComponent<Ingredient>().desiredStationsID[i] == itemID)
                     {
                         Debug.Log("Working");
+
+                        if (GameManager.Instance.tutorialStage == 3)
+                        {
+                            GameManager.Instance.Tut();
+                        }
+
                         if (!food1)
                         {
                             food1 = playerHand.heldObj;
@@ -96,6 +102,11 @@ public class Station : Interactable
 
     public void CookIngredient(int slot)
     {
+        if (GameManager.Instance.tutorialStage == 4)
+        {
+            GameManager.Instance.Tut();
+        }
+
         GameObject result;
         if (slot == 1)
         {

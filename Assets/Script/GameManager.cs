@@ -9,6 +9,11 @@ public class GameManager : MonoBehaviour
     public GameObject pauseUI;
     public GameObject settingsUI;
     public GameObject player;
+    [Header("TUTORIAL")]
+    public UITutorial tut;
+    public bool hasPlayedTutorial;
+    public int tutorialStage = 0;
+    public CustomerHall hall;
     [Header("ECONOMY")]
     public int currency = 0;
     public UIMoney uIMoney;
@@ -66,5 +71,11 @@ public class GameManager : MonoBehaviour
     {
         currency += amount;
         uIMoney.UpdateMoney(currency);
+    }
+
+    public void Tut()
+    {
+        tutorialStage++;
+        tut.Tutorial(tutorialStage);
     }
 }

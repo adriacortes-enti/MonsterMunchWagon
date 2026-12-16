@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -9,6 +10,7 @@ public class UISettings : MonoBehaviour
     public Slider FOVslider;
     public Slider SensSlider;
 
+
     private void OnEnable()
     {
         EventSystem.current.SetSelectedGameObject(firstSelected);
@@ -18,6 +20,8 @@ public class UISettings : MonoBehaviour
     {
         FOVslider.value = Settings.Instance.setFov;
         SensSlider.value = Settings.Instance.setSens;
+        GameManager.Instance.settingsUI = gameObject;
+        gameObject.SetActive(false);
     }
 
     public void GoBack()

@@ -17,6 +17,7 @@ public class PlayerMover : MonoBehaviour
         rb = gameObject.GetComponent<Rigidbody>();
         rotateSpeed = Settings.Instance.setSens;
         GetComponentInChildren<Camera>().fieldOfView = Settings.Instance.setFov;
+        GameManager.Instance.player = gameObject;
     }
 
     // Update is called once per frame

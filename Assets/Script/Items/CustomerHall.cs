@@ -21,6 +21,7 @@ public class CustomerHall : Interactable
 
     private void Start()
     {
+        GameManager.Instance.hall = this;
         UpdateCustomer();
     }
 
@@ -37,6 +38,11 @@ public class CustomerHall : Interactable
         {
             if (playerHand.heldObj && playerHand.heldObj.GetComponent<Ingredient>().itemID == orders[i].itemID)
             {
+                if (GameManager.Instance.tutorialStage == 6)
+                {
+                    GameManager.Instance.Tut();
+                }
+
                 Destroy(playerHand.heldObj);
                 GameManager.Instance.GetMoney(orders[i].price);
                 ordersStatus[i] = true;
@@ -86,30 +92,37 @@ public class CustomerHall : Interactable
 
             type = Random.Range(0, 2);
 
-            if (type == 1) //fireman
+            if (GameManager.Instance.hasPlayedTutorial && type == 1) //fireman
             {
                 int random = Random.Range(1, stations.Count);
                 stations[random].onFire = true;
                 stations[random].fireParticle.SetActive(true);
             }
 
-            int numOrders = Random.Range(1, 4); //entre 1 o 3 pedidos
-            for (int i = 0; i < numOrders; i++)
+            if (GameManager.Instance.tutorialStage == 0 && !GameManager.Instance.hasPlayedTutorial)
             {
-                switch (i)
+                orders.Add(ordersPool[0]);
+            }
+            else
+            {
+                int numOrders = Random.Range(1, 4); //entre 1 o 3 pedidos
+                for (int i = 0; i < numOrders; i++)
                 {
-                    case 0:
-                        orders.Add(ordersPool[Random.Range(0, ordersPool.Count)]);
-                        break; 
-                    case 1:
-                        orders.Add(snacksPool[Random.Range(0, snacksPool.Count)]);
-                        break;
-                    case 2:
-                        orders.Add(drinksPool[Random.Range(0, drinksPool.Count)]);
-                        break;
+                    switch (i)
+                    {
+                        case 0:
+                            orders.Add(ordersPool[Random.Range(0, ordersPool.Count)]);
+                            break;
+                        case 1:
+                            orders.Add(snacksPool[Random.Range(0, snacksPool.Count)]);
+                            break;
+                        case 2:
+                            orders.Add(drinksPool[Random.Range(0, drinksPool.Count)]);
+                            break;
+                    }
                 }
             }
-
+            
             for (int i = 0; i < 3; i++)
             {
                 switch (i)
