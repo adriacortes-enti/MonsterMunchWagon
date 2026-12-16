@@ -9,6 +9,7 @@ public class UITutorial : MonoBehaviour
     public TMP_Text signText;
     Image bg;
     GameManager gm;
+    public Interruption interruption;
     [Header("TUTORIAL ARROWS")]
     public GameObject ingredientBox;
     public GameObject grill;
@@ -135,6 +136,26 @@ public class UITutorial : MonoBehaviour
                 break;
             case 19:
                 customer.SetActive(false);
+                interruption.SpawnInterruption(0);
+                signTitle.text = "INTERRUPTIONS";
+                signText.text = "Sometimes customers will come up to the counter. They might ask where the bathroom is or ask you to give them food. If you accept, they will give you a tip. Try helping out this customer.";
+                ShowSign();
+                break;
+            case 21:
+                signTitle.text = "LAST TIPS";
+                signText.text = "Keep an aye on the fryer's oil. You might need to refill it with an Oil Can from time to time. Leaving food cooking for a long time, might get them burnt.";
+                ShowSign();
+                break;
+            case 22:
+                signTitle.text = "LAST TIPS";
+                signText.text = "If the customers start to lose their patience, they might get aggresive and try to sabotaje your kitchen. If anything ever catches fire, use the fire extinguisher to fix it up.";
+                ShowSign();
+                break;
+            case 23:
+                gm.hasPlayedTutorial = true;
+                signTitle.text = "LAST TIPS";
+                signText.text = "Finish up this customere's order to begin your journey. Cook up some sausage on the grill and use a bread bun to prepare a Hot Dog.";
+                ShowSign();
                 break;
         }
         

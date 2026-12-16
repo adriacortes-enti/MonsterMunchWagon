@@ -189,12 +189,14 @@ MonoBehaviour:
   pickUpObject: 1
   plyrHand: {fileID: 0}
   itemID: cooked_meat
+  onFire: 0
+  fireParticle: {fileID: 0}
   parentStation: {fileID: 0}
   parentDrinkStation: {fileID: 0}
   stationSlot: 0
   isCooking: 0
   smokeParticle: {fileID: 3023471198051461993}
-  cookTime: 3
+  cookTime: 10
   result: {fileID: 3065337652900493637, guid: b1005131df881d145a19c21ccffb624e, type: 3}
   mergeResult: {fileID: 0}
   itemTitle: Cooked Meat

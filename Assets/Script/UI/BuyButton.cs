@@ -21,65 +21,82 @@ public class BuyButton : MonoBehaviour
 
     public void Buy()
     {
-        switch (id)
+        if (gm.hasPlayedTutorial)
         {
-            case "meat":
-                if (gm.currency >= price)
-                {
-                    gm.GetMoney(-price);
-                    gm.meatAm++;
-                }
-                break;
-            case "sausage":
-                if (gm.currency >= price)
-                {
-                    gm.GetMoney(-price);
-                    gm.sausageAm++;
-                }
-                break;
-            case "bun":
-                if (gm.currency >= price)
-                {
-                    gm.GetMoney(-price);
-                    gm.bunsAm++;
-                }
-                break;
-            case "fries_frozen":
-                if (gm.currency >= price)
-                {
-                    gm.GetMoney(-price);
-                    gm.friesAm++;
-                }
-                break;
-            case "case":
-                if (gm.currency >= price)
-                {
-                    gm.GetMoney(-price);
-                    gm.bagAm++;
-                }
-                break;
-            case "oil":
-                if (gm.currency >= price)
-                {
-                    gm.GetMoney(-price);
-                    gm.oilCanAm++;
-                }
-                break;
-            case "cup":
-                if (gm.currency >= price)
-                {
-                    gm.GetMoney(-price);
-                    gm.cupAm++;
-                }
-                break;
-            case "ice":
-                if (gm.currency >= price)
-                {
-                    gm.GetMoney(-price);
-                    gm.iceAm++;
-                }
-                break;
+            switch (id)
+            {
+                case "meat":
+                    if (gm.currency >= price)
+                    {
+                        gm.GetMoney(-price);
+                        gm.meatAm++;
+                    }
+                    break;
+                case "sausage":
+                    if (gm.currency >= price)
+                    {
+                        gm.GetMoney(-price);
+                        gm.sausageAm++;
+                    }
+                    break;
+                case "bun":
+                    if (gm.currency >= price)
+                    {
+                        gm.GetMoney(-price);
+                        gm.bunsAm++;
+                    }
+                    break;
+                case "fries_frozen":
+                    if (gm.currency >= price)
+                    {
+                        gm.GetMoney(-price);
+                        gm.friesAm++;
+                    }
+                    break;
+                case "case":
+                    if (gm.currency >= price)
+                    {
+                        gm.GetMoney(-price);
+                        gm.bagAm++;
+                    }
+                    break;
+                case "oil":
+                    if (gm.currency >= price)
+                    {
+                        gm.GetMoney(-price);
+                        gm.oilCanAm++;
+                    }
+                    break;
+                case "cup":
+                    if (gm.currency >= price)
+                    {
+                        gm.GetMoney(-price);
+                        gm.cupAm++;
+                    }
+                    break;
+                case "ice":
+                    if (gm.currency >= price)
+                    {
+                        gm.GetMoney(-price);
+                        gm.iceAm++;
+                    }
+                    break;
+            }
         }
+        else
+        {
+            switch (id)
+            {
+                case "ice":
+                    if (gm.currency >= price)
+                    {
+                        gm.GetMoney(-price);
+                        gm.iceAm++;
+                    }
+                    break;
+            }
+        }
+
     }
 
     void UpdateAmount()

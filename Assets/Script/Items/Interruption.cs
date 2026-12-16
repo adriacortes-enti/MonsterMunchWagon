@@ -10,10 +10,6 @@ public class Interruption : MonoBehaviour
     public Wc wc;
     public TMP_Text txt;
 
-    private void Start()
-    {
-        SpawnInterruption(0);
-    }
     void Update()
     {
         if (!spawned && GameManager.Instance.hasPlayedTutorial)
@@ -51,5 +47,10 @@ public class Interruption : MonoBehaviour
         model.SetActive(false);
         spawned = false;
         wc.enabled = false;
+
+        if (GameManager.Instance.tutorialStage == 20)
+        {
+            GameManager.Instance.Tut();
+        }
     }
 }

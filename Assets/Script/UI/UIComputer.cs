@@ -12,20 +12,21 @@ public class UIComputer : MonoBehaviour
 
     private void OnEnable()
     {
-        EventSystem.current.SetSelectedGameObject(firstSelected);
-        GameManager.Instance.input.Disable();
-        Cursor.lockState = CursorLockMode.None;
-        GameManager.Instance.paused = true;
         gm = GameManager.Instance;
+        EventSystem.current.SetSelectedGameObject(firstSelected);
+        gm.input.Disable();
+        Cursor.lockState = CursorLockMode.None;
+        gm.paused = true;
+        
 
         CheckRefill();
     }
     
     public void GoBack()
     {
-        GameManager.Instance.input.Enable();
+        gm.input.Enable();
         Cursor.lockState = CursorLockMode.Locked;
-        GameManager.Instance.paused = false;
+        gm.paused = false;
 
         if (gm.tutorialStage == 13)
         {
@@ -37,7 +38,7 @@ public class UIComputer : MonoBehaviour
 
     public void RefillDrinks()
     {
-        if (gm.currency >= 30)
+        if (gm.currency >= 30 && gm.hasPlayedTutorial)
         {
             gm.GetMoney(-30);
 

@@ -15,6 +15,7 @@ public class UIMoney : MonoBehaviour
         counter = GetComponent<TMP_Text>();
         counter.text = "$" + moneyAmount;
         GameManager.Instance.uIMoney = this;
+        UpdateMoney(0);
     }
 
     public void UpdateMoney(int amount)

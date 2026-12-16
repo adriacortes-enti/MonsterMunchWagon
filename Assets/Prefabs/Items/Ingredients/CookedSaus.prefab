@@ -189,12 +189,14 @@ MonoBehaviour:
   pickUpObject: 1
   plyrHand: {fileID: 0}
   itemID: cooked_sausage
+  onFire: 0
+  fireParticle: {fileID: 0}
   parentStation: {fileID: 0}
   parentDrinkStation: {fileID: 0}
   stationSlot: 0
   isCooking: 0
   smokeParticle: {fileID: 6737510095207513540}
-  cookTime: 3
+  cookTime: 10
   result: {fileID: 3065337652900493637, guid: caa9d98d69b2b894e9e83d8a09fdef27, type: 3}
   mergeResult: {fileID: 3065337652900493637, guid: e7cba92aac4adaa42861f9353c7cbe22, type: 3}
   itemTitle: Cooked Sausage
