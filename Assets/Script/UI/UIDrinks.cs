@@ -73,6 +73,8 @@ public class UIDrinks : MonoBehaviour
 
             drinkStation.soda--;
             currIng.isCooking = true;
+            drinkStation.audioSrc.clip = drinkStation.grabSound;
+            drinkStation.audioSrc.Play();
             GoBack();
         }
     }

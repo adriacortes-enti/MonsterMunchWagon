@@ -7,7 +7,8 @@ public class Computer : Interactable
     protected override void ExecuteInteraction(PlayerInteractions playerHand)
     {
         Debug.Log("opened console");
-
+        audioSrc.clip = grabSound;
+        audioSrc.Play();
         consoleUI.SetActive(true);
     }
 }

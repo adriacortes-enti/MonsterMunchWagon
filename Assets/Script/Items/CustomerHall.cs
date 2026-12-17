@@ -22,8 +22,10 @@ public class CustomerHall : Interactable
     public List<Interactable> stations;
     int type;
 
-    private void Start()
+    protected override void Start()
     {
+        base.Start();
+        if (!GameManager.Instance.hasPlayedTutorial) useTime = false;
         GameManager.Instance.hall = this;
         UpdateCustomer();
     }
@@ -45,9 +47,7 @@ public class CustomerHall : Interactable
 
             for (int i = 0; i <= 3; i++)
             {
-                int random = Random.Range(1, stations.Count);
-                stations[random].onFire = true;
-                stations[random].fireParticle.SetActive(true);
+                stations[Random.Range(1, stations.Count)].SetOnFire();
             }
 
             UpdateCustomer();
@@ -125,9 +125,7 @@ public class CustomerHall : Interactable
 
             if (GameManager.Instance.hasPlayedTutorial && type == 1) //fireman
             {
-                int random = Random.Range(1, stations.Count);
-                stations[random].onFire = true;
-                stations[random].fireParticle.SetActive(true);
+                stations[Random.Range(1, stations.Count)].SetOnFire();
             }
 
             if (GameManager.Instance.tutorialStage == 0 && !GameManager.Instance.hasPlayedTutorial)

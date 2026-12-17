@@ -39,6 +39,7 @@ public class DrinkStation : Interactable
                 if (playerHand.heldObj.GetComponent<Ingredient>().desiredStationsID[i] == itemID)
                 {
                     Debug.Log("Working");
+
                     if (!food1)
                     {
                         food1 = playerHand.heldObj;

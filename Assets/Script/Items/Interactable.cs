@@ -7,6 +7,14 @@ public abstract class Interactable : MonoBehaviour
     public string itemID;
     public bool onFire;
     public GameObject fireParticle;
+    public AudioClip fireSound;
+    public AudioClip grabSound;
+    public AudioSource audioSrc;
+
+    protected virtual void Start()
+    {
+        audioSrc = gameObject.GetComponent<AudioSource>();
+    }
 
     public virtual void Interact(PlayerInteractions playerHand) 
     {
@@ -15,6 +23,8 @@ public abstract class Interactable : MonoBehaviour
         if (pickUpObject && !playerHand.heldObj)
         {
             playerHand.heldObj = gameObject;
+            audioSrc.clip = grabSound;
+            audioSrc.Play();
 
             //attatch object to player's hand
             gameObject.transform.parent = playerHand.gameObject.transform;
@@ -29,7 +39,19 @@ public abstract class Interactable : MonoBehaviour
         {
             onFire = false;
             fireParticle.SetActive(false);
+            audioSrc.loop = false;
+            audioSrc.clip = playerHand.heldObj.GetComponent<Ingredient>().fireSound;
+            audioSrc.Play();
         }
+    }
+
+    public void SetOnFire()
+    {
+        onFire = true;
+        fireParticle.SetActive(true);
+        audioSrc.clip = fireSound;
+        audioSrc.loop = true;
+        audioSrc.Play();
     }
 
     public void Drop(PlayerInteractions playerHand, float throwStrength)

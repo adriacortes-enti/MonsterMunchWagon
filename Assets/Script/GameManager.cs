@@ -19,6 +19,7 @@ public class GameManager : MonoBehaviour
     [Header("ECONOMY")]
     public int currency = 0;
     public UIMoney uIMoney;
+    public AudioClip cashAudio;
     [Header("INGREDIENTS")]
     public int meatAm = 5;
     public int sausageAm = 5;
@@ -73,6 +74,8 @@ public class GameManager : MonoBehaviour
     {
         currency += amount;
         uIMoney.UpdateMoney(currency);
+        player.GetComponent<AudioSource>().clip = cashAudio;
+        player.GetComponent<AudioSource>().Play();
     }
 
     public void Tut()

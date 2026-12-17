@@ -10,6 +10,7 @@ public class Station : Interactable
     public GameObject food1;
     public GameObject food2;
     public bool useSmoke;
+    public AudioClip cookingAudio;
     [Header("FRYER")]
     public bool useOil;
     public int maxOil = 10;
@@ -27,6 +28,8 @@ public class Station : Interactable
                     if (playerHand.heldObj.GetComponent<Ingredient>().desiredStationsID[i] == itemID)
                     {
                         Debug.Log("Working");
+                        audioSrc.clip = cookingAudio;
+                        audioSrc.Play();
 
                         if (GameManager.Instance.tutorialStage == 3 || GameManager.Instance.tutorialStage == 8)
                         {

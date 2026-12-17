@@ -257,17 +257,23 @@ MonoBehaviour:
   paused: 0
   pauseUI: {fileID: 0}
   settingsUI: {fileID: 0}
+  timer: {fileID: 0}
   player: {fileID: 0}
+  tut: {fileID: 0}
+  hasPlayedTutorial: 0
+  tutorialStage: 0
+  hall: {fileID: 0}
   currency: 0
   uIMoney: {fileID: 0}
+  cashAudio: {fileID: 8300000, guid: 541c12c68973f784c82d9cdfc525bbcd, type: 3}
   meatAm: 5
   sausageAm: 5
-  bunsAm: 5
+  bunsAm: 3
   friesAm: 5
-  bagAm: 5
-  oilCanAm: 5
-  cupAm: 5
-  iceAm: 5
+  bagAm: 3
+  oilCanAm: 1
+  cupAm: 3
+  iceAm: 0
 --- !u!4 &180276964
 Transform:
   m_ObjectHideFlags: 0

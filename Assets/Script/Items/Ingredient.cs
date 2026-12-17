@@ -23,6 +23,7 @@ public class Ingredient : Interactable
     public void TrySpawn(PlayerInteractions playerHand)
     {
         gm = GameManager.Instance;
+        audioSrc = gameObject.AddComponent<AudioSource>();
 
         switch (itemID)
         {
@@ -172,6 +173,8 @@ public class Ingredient : Interactable
         {
             if (stationSlot == 1) parentStation.food1 = null;
             else if (stationSlot == 2) parentStation.food2 = null;
+
+            parentStation.audioSrc.Stop();
 
             parentStation = null;
             stationSlot = 0;
