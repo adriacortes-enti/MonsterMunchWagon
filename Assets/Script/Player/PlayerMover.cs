@@ -42,7 +42,7 @@ public class PlayerMover : MonoBehaviour
         //lock mouse
         if (GameManager.Instance.input.Player.Attack.WasPressedThisFrame())
         {
-            Cursor.lockState = CursorLockMode.Locked;
+            //Cursor.lockState = CursorLockMode.Locked;
         }
 
         //pause menu
